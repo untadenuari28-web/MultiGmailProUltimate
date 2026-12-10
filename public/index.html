@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>MultiGmail Pro Ultimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+</head>
+<body>
+  <div id="loginView" class="login-shell hidden">
+    <div class="login-card">
+      <div class="brand-mark">M</div>
+      <p class="eyebrow">PERSONAL CLOUD WORKSPACE</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to your private MultiGmail dashboard.</p>
+      <form id="loginForm">
+        <label for="appPassword">Administrator password</label>
+        <input id="appPassword" type="password" autocomplete="current-password" placeholder="Enter your app password" required>
+        <button class="primary wide" type="submit">Unlock dashboard <span>→</span></button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+      <p class="tiny muted">This password protects this app. It is not your Google password.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark small">M</div>
+        <div><strong>MultiGmail</strong><span>PRO ULTIMATE</span></div>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <button class="compose-button" id="composeBtn"><span>＋</span> Compose</button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="inbox"><span>▣</span> Inbox <b id="inboxCount"></b></button>
+        <button class="nav-item" data-view="sent"><span>↗</span> Sent</button>
+        <button class="nav-item" data-view="starred"><span>☆</span> Starred</button>
+        <button class="nav-item" data-view="drafts"><span>▤</span> Drafts</button>
+      </nav>
+      <div class="nav-label account-label">CONNECTED ACCOUNTS <button id="addAccountMini" title="Add Google account">＋</button></div>
+      <div id="accountList" class="account-list"><div class="empty-side">No accounts connected yet.</div></div>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="security"><span>◇</span> Security center</button>
+        <button class="nav-item" data-view="database"><span>▦</span> Account database</button>
+        <button class="nav-item" data-view="automation"><span>◷</span> Automation</button>
+        <div class="sidebar-foot"><span class="online-dot"></span> Private workspace <button id="logoutBtn">Sign out</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button hamburger" id="openSidebar" aria-label="Open menu">☰</button>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search mail and accounts"><kbd> / </kbd></div>
+        <div class="top-actions">
+          <button class="icon-button" id="refreshBtn" title="Refresh">↻</button>
+          <div class="avatar" id="adminAvatar">M</div>
+        </div>
+      </header>
+      <section class="content">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="pageEyebrow">YOUR WORKSPACE</p><h1 id="pageTitle">Inbox</h1><p class="muted" id="pageSubtitle">A calmer place to manage all your mail.</p></div>
+          <div class="heading-actions"><button class="secondary" id="addAccountBtn">＋ Add Google account</button></div>
+        </div>
+        <div id="toast" class="toast hidden"></div>
+
+        <section id="inboxPanel">
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon purple">◎</span><div><small>Connected accounts</small><strong id="statAccounts">0</strong><em>Google accounts</em></div></article>
+            <article class="stat-card"><span class="stat-icon blue">✉</span><div><small>Messages loaded</small><strong id="statMessages">0</strong><em>Current mailbox view</em></div></article>
+            <article class="stat-card"><span class="stat-icon green">◈</span><div><small>Workspace</small><strong>Private</strong><em>Admin protected</em></div></article>
+          </div>
+          <div class="mail-toolbar">
+            <div class="toolbar-left"><button class="icon-button" id="mailRefresh" title="Refresh mail">↻</button><button class="icon-button" id="selectAll" title="Select all">□</button><span class="muted small-text" id="mailboxLabel">All connected inboxes</span></div>
+            <div class="toolbar-right"><button class="secondary small" id="loadMailBtn">Load inbox</button></div>
+          </div>
+          <div id="mailList" class="mail-list">
+            <div class="welcome-empty"><div class="empty-icon">✉</div><h3>Your inbox, brought together.</h3><p>Connect a Google account, then load its messages here.</p><button class="primary" id="emptyAddBtn">Connect first account</button></div>
+          </div>
+        </section>
+
+        <section id="securityPanel" class="hidden">
+          <div class="callout"><strong>Google-managed security</strong><p>Security changes are completed on Google's official pages. This workspace provides one place to open the correct settings for the selected account; it does not bypass Google's confirmation or verification steps.</p></div>
+          <div class="section-toolbar"><label for="securityAccount">Choose account</label><select id="securityAccount"></select></div>
+          <div class="security-grid" id="securityLinks"></div>
+        </section>
+
+        <section id="databasePanel" class="hidden">
+          <div class="callout"><strong>Account directory</strong><p>Store account labels and notes here. Google passwords and authenticator secrets are not imported from Google.</p></div>
+          <div class="table-wrap"><table><thead><tr><th>Account</th><th>Added</th><th>Label / notes</th><th>Actions</th></tr></thead><tbody id="accountTable"></tbody></table></div>
+        </section>
+
+        <section id="automationPanel" class="hidden">
+          <div class="automation-card"><div class="automation-icon">◷</div><div><h3>Automation foundation</h3><p>Scheduled inbox checks, notifications and backups can be added with Cloudflare Cron Triggers. This starter build keeps background jobs off until you configure them.</p></div></div>
+          <div class="automation-list"><div><strong>Inbox refresh</strong><span>Manual in this starter version</span><b class="status-pill">Ready to extend</b></div><div><strong>Encrypted database backup</strong><span>Configure a backup destination before enabling</span><b class="status-pill">Not enabled</b></div><div><strong>Security reminders</strong><span>Google security settings are checked on Google</span><b class="status-pill">Manual</b></div></div>
+        </section>
+
+        <section id="messagePanel" class="hidden">
+          <div class="message-toolbar"><button class="secondary small" id="backToInbox">← Back to inbox</button><button class="secondary small" id="replyBtn">Reply</button></div>
+          <article class="message-card"><h2 id="messageSubject">(No subject)</h2><div class="message-meta" id="messageMeta"></div><div id="messageBody" class="message-body"></div></article>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="composeDialog" class="compose-dialog">
+    <form id="composeForm" method="dialog">
+      <div class="dialog-head"><strong>New message</strong><button type="button" class="icon-button" id="closeCompose">×</button></div>
+      <label>From account<select id="composeAccount" required></select></label>
+      <label>To<input id="composeTo" type="email" placeholder="name@example.com" required></label>
+      <label>Subject<input id="composeSubject" placeholder="Subject"></label>
+      <label>Message<textarea id="composeBody" rows="8" placeholder="Write your message..." required></textarea></label>
+      <div class="dialog-actions"><span class="muted tiny">Sent through Gmail API</span><button class="primary" type="submit">Send message ↗</button></div>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
