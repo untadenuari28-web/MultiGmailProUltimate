@@ -114,6 +114,10 @@ export async function onRequest(context) {
   const method = request.method;
 
   try {
+    if (method === "GET" && path === "health") {
+      await env.DB.prepare("SELECT 1").first();
+      return json({ ok: true, database: "connected" });
+    }
     if (method === "POST" && path === "login") {
       const { password } = await bodyJson(request);
       if (!env.APP_PASSWORD || typeof password !== "string" || password.length < 1) return json({error:"App password is not configured."},500);
